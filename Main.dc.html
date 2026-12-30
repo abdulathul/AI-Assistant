@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>F5 AI Assistant case study</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0B4FD8}a:hover{color:#0A1236}
+button:focus-visible,a:focus-visible{outline:3px solid #6EA0FF;outline-offset:3px}
+@media (max-width:760px){
+.track{grid-template-columns:minmax(0,1fr) !important}
+.track>div{min-height:0 !important}
+.saved{grid-column:auto !important}
+.chain{flex-direction:column !important}
+.chain svg{transform:rotate(90deg)}
+.pair{grid-template-columns:minmax(0,1fr) !important}
+.fork{display:none !important}
+.quad{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+</style>
+</helmet>
+<div style="background: #F4F7FC; color: #0A1236; font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.6">
+
+<header style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 24px clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="https://abdulathaullah.myportfolio.com/about" style="color: #0A1236; text-decoration: none; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 700; font-size: 20px; line-height: 44px">Abdul Athaullah</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px; line-height: 44px">
+<a href="https://abdulathaullah.myportfolio.com/work" style="color: #0A1236; text-decoration: none">Work</a>
+<a href="https://abdulathaullah.myportfolio.com/about" style="color: #0A1236; text-decoration: none">About</a>
+<a href="http://www.linkedin.com/in/abdulathul" style="color: #0A1236; text-decoration: none">LinkedIn</a>
+<a href="mailto:athaullah@gmail.com" style="color: #0B4FD8; text-decoration: none; font-weight: 600">Email me</a>
+</nav>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 80px) clamp(48px, 5vw, 72px)">
+<h1 style="margin: 0; max-width: 1080px; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(42px, 6.2vw, 88px); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance"><span style="color: #0B4FD8">Ask</span> the security console instead of searching it</h1>
+<div style="margin-top: clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 32px 80px">
+<p style="flex: 6 1 420px; min-width: 0; margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; text-wrap: pretty">Led the design of a unified AI Assistant that transforms complex operational and security data into contextual, actionable insights through natural-language interactions.</p>
+<dl style="flex: 6 1 min(460px, 100%); min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 20px 24px; font-size: 16px; line-height: 1.45; align-content: start">
+<div><dt style="font-size: 15px; color: #4A5578">Product</dt><dd style="margin: 2px 0 0; font-weight: 600">F5 Distributed Cloud Platform</dd></div>
+<div><dt style="font-size: 15px; color: #4A5578">My role</dt><dd style="margin: 2px 0 0; font-weight: 600">Senior Product Designer</dd></div>
+<div><dt style="font-size: 15px; color: #4A5578">Design scope</dt><dd style="margin: 2px 0 0; font-weight: 600">10+ products and services</dd></div>
+<div><dt style="font-size: 15px; color: #4A5578">Timeline</dt><dd style="margin: 2px 0 0; font-weight: 600">25 days</dd></div>
+<div><dt style="font-size: 15px; color: #4A5578">Responsibilities</dt><dd style="margin: 2px 0 0">UX Strategy, Research, AI&nbsp;Interaction&nbsp;Design</dd></div>
+<div><dt style="font-size: 15px; color: #4A5578">Collaboration</dt><dd style="margin: 2px 0 0">Product, Engineering, Research</dd></div>
+</dl>
+</div>
+</section>
+
+<section aria-label="Try the assistant" style="background: #0A1236; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 80px) clamp(40px, 5vw, 80px)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px">
+<p aria-live="polite" style="margin: 0; font-size: 18px; line-height: 1.5; color: #DCE6FF">{{hint}}</p>
+<div role="group" aria-label="Choose a screen" style="display: flex; gap: 8px">
+<button type="button" onClick="{{showAsk}}" aria-pressed="{{askPressed}}" style="min-height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid #8FB2FF; font: 600 16px/1 Inter, system-ui, sans-serif; cursor: pointer; background: {{askBg}}; color: {{askInk}}">Ask</button>
+<button type="button" onClick="{{showAnswer}}" aria-pressed="{{answerPressed}}" style="min-height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid #8FB2FF; font: 600 16px/1 Inter, system-ui, sans-serif; cursor: pointer; background: {{answerBg}}; color: {{answerInk}}">Answer</button>
+</div>
+</div>
+<div style="position: relative; aspect-ratio: 1381 / 864; border-radius: 12px; overflow: hidden; background: #E9EEF8">
+<sc-if value="{{isAsk}}" hint-placeholder-val="{{ true }}">
+<img src="./assets/ddc122aa312b5783276f10f3db8b0484.png" alt="The assistant's start screen open over the F5 security dashboard, with a prompt field and four suggested prompts" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<button type="button" onClick="{{showAnswer}}" aria-label="Show Security Posture Status across my tenant" style="position: absolute; left: 46.2%; top: 62.8%; width: 23.6%; height: 12.6%; box-sizing: border-box; border: 3px solid #0B4FD8; border-radius: 10px; background: rgba(11, 79, 216, 0.06); cursor: pointer; padding: 0"></button>
+</sc-if>
+<sc-if value="{{isAnswer}}" hint-placeholder-val="{{ false }}">
+<img src="./assets/4fd5f9bec60b1d58974b431a8b384ff0.png" alt="The assistant's answer: a security posture report with six control cards, beside the live dashboard" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</sc-if>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 120px) clamp(20px, 5vw, 80px) 0">
+<p style="margin: 0 0 14px; font-size: 16px; line-height: 1.4; letter-spacing: 0.03em; color: #4A5578">OUTCOME &amp; IMPACT</p>
+<h2 style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -0.025em"><span style="color: #0B4FD8">Measuring</span> the impact</h2>
+<p style="margin: 20px 0 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: #3B4668; text-wrap: pretty">Evaluating the AI Assistant across user adoption, response satisfaction, and operational efficiency.</p>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 28px">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B4FD8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display: block"><circle cx="8.5" cy="7.5" r="3.25"></circle><path d="M2.5 19.5v-1.5a4.5 4.5 0 0 1 4.5-4.5h3a4.5 4.5 0 0 1 4.5 4.5v1.5"></path><circle cx="17" cy="8" r="2.5"></circle><path d="M17.5 13.5a4 4 0 0 1 4 4v1"></path></svg>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.4; letter-spacing: 0.03em; color: #4A5578">ADOPTION</p>
+<p style="margin: 10px 0 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 48px; line-height: 1.15; color: #0B4FD8">76%</p>
+<h3 style="margin: 10px 0 0; font-size: 20px; line-height: 1.35; font-weight: 600">Conversion rate</h3>
+<div aria-hidden="true" style="margin-top: 18px; height: 8px; border-radius: 4px; background: #E1E8F5; overflow: hidden"><div style="width: 76%; height: 100%; border-radius: 4px; background: #0B4FD8"></div></div>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.5; color: #3B4668; text-wrap: pretty">Measuring user engagement with the AI experience.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 28px">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B4FD8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M7.5 10.5 11 3.2a2.3 2.3 0 0 1 2.8 2.7L13 9.5h5.2a2 2 0 0 1 2 2.3l-1.1 6.9a2 2 0 0 1-2 1.8H7.5z"></path><path d="M7.5 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h2.5"></path></svg>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.4; letter-spacing: 0.03em; color: #4A5578">SATISFACTION</p>
+<p style="margin: 10px 0 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 48px; line-height: 1.15; color: #0B4FD8">68%</p>
+<h3 style="margin: 10px 0 0; font-size: 20px; line-height: 1.35; font-weight: 600">Positive feedback</h3>
+<div aria-hidden="true" style="margin-top: 18px; height: 8px; border-radius: 4px; background: #E1E8F5; overflow: hidden"><div style="width: 68%; height: 100%; border-radius: 4px; background: #0B4FD8"></div></div>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.5; color: #3B4668; text-wrap: pretty">AI answers receiving positive user ratings.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 28px">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B4FD8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display: block"><circle cx="12" cy="13.5" r="7.5"></circle><path d="M12 10v3.5M9.5 2.5h5"></path></svg>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.4; letter-spacing: 0.03em; color: #4A5578">EFFICIENCY</p>
+<p style="margin: 10px 0 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 48px; line-height: 1.15; color: #0B4FD8">80%</p>
+<h3 style="margin: 10px 0 0; font-size: 20px; line-height: 1.35; font-weight: 600">Less investigation time</h3>
+<div aria-hidden="true" style="margin-top: 18px; height: 8px; border-radius: 4px; background: #E1E8F5; overflow: hidden"><div style="width: 80%; height: 100%; border-radius: 4px; background: #0B4FD8"></div></div>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.5; color: #3B4668; text-wrap: pretty">Reduction in time spent investigating security events.</p>
+</div>
+</div>
+<p style="margin: 32px 0 0; border-top: 1px solid #C6D0E4; padding-top: 20px; font-size: 16px; line-height: 1.6; color: #4A5578">Measurement source: Internal sales reports and F5 AppWorld customer evaluations (1,200 participants).</p>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 80px) 0">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 80px">
+<h2 style="flex: 5 1 340px; min-width: 0; margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance"><span style="color: #0B4FD8">Explain</span> what slowed people down</h2>
+<p style="flex: 6 1 400px; min-width: 0; margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; text-wrap: pretty">People had plenty of operational and security data. They struggled to understand an issue quickly and to decide what to do about it.</p>
+</div>
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 48px 80px">
+<div>
+<h3 style="margin: 0 0 12px; font-size: 18px; font-weight: 600">Where the data lived</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); font-size: 17px">
+<dt style="padding: 16px 0; border-top: 1px solid #C6D0E4; font-weight: 600">Logs</dt><dd style="margin: 0; padding: 16px 0; border-top: 1px solid #C6D0E4; color: #4A5578">Access and system logs</dd>
+<dt style="padding: 16px 0; border-top: 1px solid #C6D0E4; font-weight: 600">Security events</dt><dd style="margin: 0; padding: 16px 0; border-top: 1px solid #C6D0E4; color: #4A5578">Threats, alerts, incidents</dd>
+<dt style="padding: 16px 0; border-top: 1px solid #C6D0E4; font-weight: 600">Telemetry</dt><dd style="margin: 0; padding: 16px 0; border-top: 1px solid #C6D0E4; color: #4A5578">Performance and usage</dd>
+<dt style="padding: 16px 0; border-top: 1px solid #C6D0E4; font-weight: 600">Configuration</dt><dd style="margin: 0; padding: 16px 0; border-top: 1px solid #C6D0E4; color: #4A5578">Policies, rules, settings</dd>
+</dl>
+</div>
+<div>
+<h3 style="margin: 0 0 12px; font-size: 18px; font-weight: 600">What that felt like</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); font-size: 17px">
+<dt style="padding: 16px 0; border-top: 1px solid #C6D0E4; font-weight: 600">Too much information</dt><dd style="margin: 0; padding: 16px 0; border-top: 1px solid #C6D0E4; color: #4A5578">Spread over many sources</dd>
+<dt style="padding: 16px 0; border-top: 1px solid #C6D0E4; font-weight: 600">Buried insights</dt><dd style="margin: 0; padding: 16px 0; border-top: 1px solid #C6D0E4; color: #4A5578">Search, then correlate</dd>
+<dt style="padding: 16px 0; border-top: 1px solid #C6D0E4; font-weight: 600">Slow investigation</dt><dd style="margin: 0; padding: 16px 0; border-top: 1px solid #C6D0E4; color: #4A5578">Time spent on analysis</dd>
+<dt style="padding: 16px 0; border-top: 1px solid #C6D0E4; font-weight: 600">Unclear next action</dt><dd style="margin: 0; padding: 16px 0; border-top: 1px solid #C6D0E4; color: #4A5578">Not sure what to do</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 80px) 0">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 80px">
+<h2 style="flex: 5 1 340px; min-width: 0; margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance"><span style="color: #0B4FD8">Show</span> who was asking</h2>
+<p style="flex: 6 1 400px; min-width: 0; margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; text-wrap: pretty">We combined quantitative and qualitative research with customer conversations. It mapped how work moves between roles and focused us on NetOps, SecOps and XOps users. We heard that a generative AI assistant, used in natural language, could simplify complex tasks across the products in the F5 platform.</p>
+</div>
+<div class="chain" style="margin-top: 56px; display: flex; align-items: center; gap: 24px">
+<div style="flex: 1 1 60px; align-self: center; box-sizing: border-box; width: 100%; background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 10px; padding: 24px"><p style="margin: 0; font-weight: 600">Network Engineer</p></div>
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0B4FD8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 14h20M16 6l8 8-8 8"></path></svg>
+<div style="flex: 1 1 60px; align-self: center; box-sizing: border-box; width: 100%; background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 10px; padding: 24px"><p style="margin: 0; font-weight: 600">NetOps Manager</p></div>
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0B4FD8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 14h20M16 6l8 8-8 8"></path></svg>
+<div style="flex: 1 1 60px; box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 10px; padding: 24px"><p style="margin: 0; font-weight: 600">Super NetOps</p></div>
+<div style="background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 10px; padding: 24px"><p style="margin: 0; font-weight: 600">Security Administrator</p></div>
+<div style="background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 10px; padding: 24px"><p style="margin: 0; font-weight: 600">IT Director</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 80px) clamp(72px, 9vw, 136px)">
+<h2 style="margin: 0; max-width: 800px; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance"><span style="color: #0B4FD8">Compare</span> five steps with three</h2>
+<h3 style="margin: 48px 0 12px; font-size: 18px; font-weight: 600">Before the assistant</h3>
+<div class="track" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<div style="min-height: 168px; box-sizing: border-box; background: #DDE5F2; border-radius: 8px; padding: 20px"><p style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2">Find</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #3B4668">Search logs, events, telemetry and configuration</p></div>
+<div style="min-height: 168px; box-sizing: border-box; background: #DDE5F2; border-radius: 8px; padding: 20px"><p style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2">Filter</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #3B4668">Narrow down what is relevant</p></div>
+<div style="min-height: 168px; box-sizing: border-box; background: #DDE5F2; border-radius: 8px; padding: 20px"><p style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2">Analyze</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #3B4668">Look for patterns and correlations</p></div>
+<div style="min-height: 168px; box-sizing: border-box; background: #DDE5F2; border-radius: 8px; padding: 20px"><p style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2">Interpret</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #3B4668">Work out what is happening</p></div>
+<div style="min-height: 168px; box-sizing: border-box; background: #DDE5F2; border-radius: 8px; padding: 20px"><p style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2">Decide</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #3B4668">Choose the right action</p></div>
+</div>
+<h3 style="margin: 32px 0 12px; font-size: 18px; font-weight: 600">With the assistant</h3>
+<div class="track" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<div style="min-height: 168px; box-sizing: border-box; background: #0B4FD8; color: #FFFFFF; border-radius: 8px; padding: 20px"><p style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2">Ask</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45">Type a question in plain language</p></div>
+<div style="min-height: 168px; box-sizing: border-box; background: #0B4FD8; color: #FFFFFF; border-radius: 8px; padding: 20px"><p style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2">Understand</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45">Read an explanation with its evidence</p></div>
+<div style="min-height: 168px; box-sizing: border-box; background: #0B4FD8; color: #FFFFFF; border-radius: 8px; padding: 20px"><p style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2">Act</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45">Follow a recommended action</p></div>
+<div class="saved" style="grid-column: span 2; min-height: 168px; box-sizing: border-box; border: 2px dashed #8497BD; border-radius: 8px; padding: 20px; display: flex; align-items: center"><p style="margin: 0; font-size: 18px; line-height: 1.45; text-wrap: pretty">The assistant reads the logs, events, telemetry and configuration, so people start from an answer.</p></div>
+</div>
+</section>
+
+<section style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 128px) clamp(20px, 5vw, 80px)">
+<h2 style="margin: 0; max-width: 800px; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance"><span style="color: #0B4FD8">Explain</span> the design decisions</h2>
+
+<div style="margin-top: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px">
+<img src="./assets/29f611c5a0d8fee1ba094802e537f477.png" alt="Four suggested prompts that begin with Show, Explain, Create and Show, each labeled with its product area" style="flex: 7 1 520px; min-width: 0; max-width: 100%; height: auto; border-radius: 12px; display: block; width: 100%">
+<div style="flex: 4 1 300px; min-width: 0"><h3 style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance">Suggest the first question</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">Each suggestion starts with a verb and names its product area. People can see what the assistant does before they type a word.</p></div>
+</div>
+
+<div style="margin-top: 88px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 32px 64px">
+<div style="flex: 4 1 300px; min-width: 0"><h3 style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance">Answer in cards people can scan</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">Security posture comes back as six controls, each with its counts and a status bar. The gaps stand out, and every card opens its recommended action items.</p></div>
+<img src="./assets/acf2a2bf8cb57a2e46fba914d7cb8041.png" alt="Security posture report with six cards: WAF Status, Bot Protection, IP Reputation, API Discovery, Malicious Users and DDoS Protection" style="flex: 7 1 520px; min-width: 0; max-width: 100%; box-sizing: border-box; height: auto; border-radius: 12px; border: 1px solid #C6D0E4; display: block; width: 100%">
+</div>
+
+<div style="margin-top: 88px; box-sizing: border-box; background: #F4F7FC; border: 1px solid #C6D0E4; border-radius: 14px; padding: clamp(24px, 3vw, 40px)">
+<h3 style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance">One assistant, different user contexts</h3>
+<div style="margin-top: 36px; text-align: center"><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A5578">Research finding</p><p style="margin: 4px 0 0; font-size: 20px; line-height: 1.4; font-weight: 600; text-wrap: balance">Different personas require different contextual information.</p></div>
+<div aria-hidden="true" style="margin: 20px auto 0; width: 2px; height: 18px; background: #0B4FD8"></div>
+<div class="fork" aria-hidden="true" style="box-sizing: border-box; width: 50%; margin: 0 auto; height: 20px; border: 2px solid #0B4FD8; border-bottom: 0"></div>
+<div class="pair" style="margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 12px; padding: 28px">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B4FD8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M12 2.8 19.5 5.5v6c0 4.6-3 8-7.5 9.7-4.500-1.700-7.500-5.100-7.500-9.700v-6z"></path><path d="m8.800 12 2.300 2.300 4.200-4.400"></path></svg>
+<h4 style="margin: 16px 0 0; font-size: 20px; line-height: 1.35; font-weight: 600">SecOps context</h4>
+<ul style="margin: 12px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.5; color: #3B4668"><li>Security posture</li><li>Related attacks</li><li>Security events</li></ul>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 12px; padding: 28px">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B4FD8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display: block"><circle cx="12" cy="5" r="2.250"></circle><circle cx="5" cy="18.500" r="2.250"></circle><circle cx="19" cy="18.500" r="2.250"></circle><path d="M12 7.250V12M5 16.250V13.500A1.500 1.500 0 0 1 6.500 12h11a1.500 1.500 0 0 1 1.500 1.500v2.750"></path></svg>
+<h4 style="margin: 16px 0 0; font-size: 20px; line-height: 1.35; font-weight: 600">NetOps context</h4>
+<ul style="margin: 12px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.5; color: #3B4668"><li>Network activity</li><li>Domain activity</li><li>Operational information</li></ul>
+</div>
+</div>
+<div class="fork" aria-hidden="true" style="box-sizing: border-box; width: 50%; margin: 8px auto 0; height: 20px; border: 2px solid #0B4FD8; border-top: 0"></div>
+<div aria-hidden="true" style="margin: 0 auto; width: 2px; height: 18px; background: #0B4FD8"></div>
+<div style="margin-top: 8px; background: #DCE7FD; border-radius: 12px; padding: 28px; text-align: center"><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3B4668">My design response</p><p style="margin: 4px 0 0; font-size: 22px; line-height: 1.35; font-weight: 600; color: #0B4FD8">Contextual metadata filtering</p><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.5; text-wrap: balance">Tailor the AI experience to the user's operational context.</p></div>
+</div>
+
+<div style="margin-top: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px 48px">
+<div><img src="./assets/8b3e2beed3503b5bb38a522a755481cf.png" alt="The assistant panel beside the live Threat Intelligence figures on the dashboard" style="display: block; box-sizing: border-box; width: 100%; aspect-ratio: 7 / 4; object-fit: cover; object-position: left top; border-radius: 12px; border: 1px solid #C6D0E4"><h3 style="margin: 28px 0 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em">Keep the console in view</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">The assistant opens beside the dashboard, so live figures stay next to the answer. People can also pop it out, shrink it or minimize it.</p></div>
+<div><img src="./assets/990087208e8a11123ab31d680381d493.png" alt="Start screen that says: I have limitations and won't always get it right, but your feedback will help me improve" style="display: block; box-sizing: border-box; width: 100%; aspect-ratio: 7 / 4; object-fit: cover; border-radius: 12px; border: 1px solid #C6D0E4"><h3 style="margin: 28px 0 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em">Admit what it gets wrong</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">The first screen says the assistant has limits. Answers carry thumbs up and thumbs down, so people can tell the team when one misses.</p></div>
+</div>
+
+<div style="margin-top: 88px; box-sizing: border-box; background: #F4F7FC; border: 1px solid #C6D0E4; border-radius: 14px; padding: clamp(24px, 3vw, 40px)">
+<h3 style="margin: 0; text-align: center; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance">One AI experience. Multiple enterprise products.</h3>
+<div style="margin: 32px auto 0; box-sizing: border-box; width: 100%; max-width: 560px; background: #0B4FD8; color: #FFFFFF; border-radius: 12px; padding: 28px 20px; text-align: center; font-size: 26px; line-height: 1.3; font-weight: 600">AI Assistant</div>
+<div aria-hidden="true" style="margin: 0 auto; width: 2px; height: 28px; background: #0B4FD8"></div>
+<div class="fork" aria-hidden="true" style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; height: 24px"><div style="position: absolute; top: 0; left: calc(12.5% - 8.5px); right: calc(12.5% - 8.5px); height: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div></div>
+<div class="quad" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; text-align: center; font-size: 20px; line-height: 1.35; font-weight: 600">
+<div style="background: #DCE7FD; border: 1px solid #7FA6F5; border-radius: 12px; padding: 26px 12px">Prompts</div>
+<div style="background: #DCE7FD; border: 1px solid #7FA6F5; border-radius: 12px; padding: 26px 12px">Responses</div>
+<div style="background: #DCE7FD; border: 1px solid #7FA6F5; border-radius: 12px; padding: 26px 12px">Feedback</div>
+<div style="background: #DCE7FD; border: 1px solid #7FA6F5; border-radius: 12px; padding: 26px 12px">Actions</div>
+</div>
+<div class="fork" aria-hidden="true" style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; height: 24px"><div style="position: absolute; bottom: 0; left: calc(12.5% - 8.5px); right: calc(12.5% - 8.5px); height: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div></div>
+<div aria-hidden="true" style="margin: 0 auto; width: 2px; height: 28px; background: #0B4FD8"></div>
+<div style="margin: 0 auto; box-sizing: border-box; width: 100%; max-width: 720px; background: #0A1236; color: #FFFFFF; border-radius: 12px; padding: 26px 20px; text-align: center; font-size: 22px; line-height: 1.35; font-weight: 600; text-wrap: balance">Reusable conversational UX patterns</div>
+<div aria-hidden="true" style="margin: 0 auto; width: 2px; height: 28px; background: #0B4FD8"></div>
+<div class="fork" aria-hidden="true" style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; height: 24px"><div style="position: absolute; top: 0; left: calc(12.5% - 8.5px); right: calc(12.5% - 8.5px); height: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div><div style="margin: 0 auto; width: 2px; background: #0B4FD8"></div></div>
+<div class="quad" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; text-align: center; font-size: 18px; line-height: 1.4">
+<div style="background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 12px; padding: 26px 12px">WAAP</div>
+<div style="background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 12px; padding: 26px 12px">Bot Defense</div>
+<div style="background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 12px; padding: 26px 12px">Networking</div>
+<div style="background: #FFFFFF; border: 1px solid #C6D0E4; border-radius: 12px; padding: 26px 12px">Other services</div>
+</div>
+</div>
+
+<p style="margin: 48px 0 0"><a href="https://www.figma.com/file/iI9k76uEahNeSaJ0stgysR?type=slides&amp;node-id=1%3A86" style="display: inline-flex; align-items: center; min-height: 52px; box-sizing: border-box; padding: 0 26px; border-radius: 26px; background: #0B4FD8; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">See the AI UX patterns in Figma</a></p>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 128px) clamp(20px, 5vw, 80px)">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 80px">
+<h2 style="flex: 5 1 340px; min-width: 0; margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance"><span style="color: #0B4FD8">Show</span> what testing changed</h2>
+<p style="flex: 6 1 400px; min-width: 0; margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; text-wrap: pretty">Testing showed that each group looked for different things. SecOps users wanted security posture and related attacks. NetOps users wanted network and domain activity. I responded with contextual metadata filtering for each user type.</p>
+</div>
+</section>
+
+<footer style="background: #0A1236; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 80px) 40px">
+<a href="https://abdulathaullah.myportfolio.com/f5-bot-risk-management" style="display: block; color: #FFFFFF; text-decoration: none"><span style="display: block; font-size: 18px; color: #B9CBF5">Next project</span><span style="display: block; margin-top: 8px; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(34px, 5vw, 72px); line-height: 1.05; letter-spacing: -0.03em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; text-decoration-color: #6EA0FF">F5 Bot &amp; Risk Management</span></a>
+<div style="margin-top: clamp(56px, 7vw, 96px); border-top: 1px solid #3A4676; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 16px; line-height: 44px">
+<span style="color: #B9CBF5">© Abdul Athaullah 2026</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 28px"><a href="mailto:athaullah@gmail.com" style="color: #FFFFFF">athaullah@gmail.com</a><a href="http://www.linkedin.com/in/abdulathul" style="color: #FFFFFF">LinkedIn</a></span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6490}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'ask' };
+  }
+  renderVals() {
+    const ask = this.state.screen === 'ask';
+    return {
+      isAsk: ask,
+      isAnswer: !ask,
+      showAsk: () => this.setState({ screen: 'ask' }),
+      showAnswer: () => this.setState({ screen: 'answer' }),
+      askPressed: ask ? 'true' : 'false',
+      answerPressed: ask ? 'false' : 'true',
+      askBg: ask ? '#FFFFFF' : 'transparent',
+      askInk: ask ? '#0A1236' : '#FFFFFF',
+      answerBg: ask ? 'transparent' : '#FFFFFF',
+      answerInk: ask ? '#FFFFFF' : '#0A1236',
+      hint: ask ? 'Try it: choose the outlined prompt.' : 'One question returns the status of six security controls.'
+    };
+  }
+}
+</script>
+</body>
+</html>
