@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>F5 AI Assistant case study</title>
-<script src="react.js"></script>
-<script src="react-dom.js"></script>
-<script src="support.js"></script>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -65,11 +65,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #6EA0FF;outline-offset:3p
 </div>
 <div style="position: relative; aspect-ratio: 1381 / 864; border-radius: 12px; overflow: hidden; background: #E9EEF8">
 <sc-if value="{{isAsk}}" hint-placeholder-val="{{ true }}">
-<img src="ddc122aa312b5783276f10f3db8b0484.png" alt="The assistant's start screen open over the F5 security dashboard, with a prompt field and four suggested prompts" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<img src="assets/ddc122aa312b5783276f10f3db8b0484.png" alt="The assistant's start screen open over the F5 security dashboard, with a prompt field and four suggested prompts" style="display: block; width: 100%; height: 100%; object-fit: cover">
 <button type="button" onClick="{{showAnswer}}" aria-label="Show Security Posture Status across my tenant" style="position: absolute; left: 46.2%; top: 62.8%; width: 23.6%; height: 12.6%; box-sizing: border-box; border: 3px solid #0B4FD8; border-radius: 10px; background: rgba(11, 79, 216, 0.06); cursor: pointer; padding: 0"></button>
 </sc-if>
 <sc-if value="{{isAnswer}}" hint-placeholder-val="{{ false }}">
-<img src="4fd5f9bec60b1d58974b431a8b384ff0.png" alt="The assistant's answer: a security posture report with six control cards, beside the live dashboard" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<img src="assets/4fd5f9bec60b1d58974b431a8b384ff0.png" alt="The assistant's answer: a security posture report with six control cards, beside the live dashboard" style="display: block; width: 100%; height: 100%; object-fit: cover">
 </sc-if>
 </div>
 </div>
@@ -177,13 +177,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #6EA0FF;outline-offset:3p
 <h2 style="margin: 0; max-width: 800px; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance"><span style="color: #0B4FD8">Explain</span> the design decisions</h2>
 
 <div style="margin-top: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px">
-<img src="29f611c5a0d8fee1ba094802e537f477.png" alt="Four suggested prompts that begin with Show, Explain, Create and Show, each labeled with its product area" style="flex: 7 1 520px; min-width: 0; max-width: 100%; height: auto; border-radius: 12px; display: block; width: 100%">
+<img src="assets/29f611c5a0d8fee1ba094802e537f477.png" alt="Four suggested prompts that begin with Show, Explain, Create and Show, each labeled with its product area" style="flex: 7 1 520px; min-width: 0; max-width: 100%; height: auto; border-radius: 12px; display: block; width: 100%">
 <div style="flex: 4 1 300px; min-width: 0"><h3 style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance">Suggest the first question</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">Each suggestion starts with a verb and names its product area. People can see what the assistant does before they type a word.</p></div>
 </div>
 
 <div style="margin-top: 88px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 32px 64px">
 <div style="flex: 4 1 300px; min-width: 0"><h3 style="margin: 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance">Answer in cards people can scan</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">Security posture comes back as six controls, each with its counts and a status bar. The gaps stand out, and every card opens its recommended action items.</p></div>
-<img src="acf2a2bf8cb57a2e46fba914d7cb8041.png" alt="Security posture report with six cards: WAF Status, Bot Protection, IP Reputation, API Discovery, Malicious Users and DDoS Protection" style="flex: 7 1 520px; min-width: 0; max-width: 100%; box-sizing: border-box; height: auto; border-radius: 12px; border: 1px solid #C6D0E4; display: block; width: 100%">
+<img src="assets/acf2a2bf8cb57a2e46fba914d7cb8041.png" alt="Security posture report with six cards: WAF Status, Bot Protection, IP Reputation, API Discovery, Malicious Users and DDoS Protection" style="flex: 7 1 520px; min-width: 0; max-width: 100%; box-sizing: border-box; height: auto; border-radius: 12px; border: 1px solid #C6D0E4; display: block; width: 100%">
 </div>
 
 <div style="margin-top: 88px; box-sizing: border-box; background: #F4F7FC; border: 1px solid #C6D0E4; border-radius: 14px; padding: clamp(24px, 3vw, 40px)">
@@ -209,8 +209,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #6EA0FF;outline-offset:3p
 </div>
 
 <div style="margin-top: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px 48px">
-<div><img src="8b3e2beed3503b5bb38a522a755481cf.png" alt="The assistant panel beside the live Threat Intelligence figures on the dashboard" style="display: block; box-sizing: border-box; width: 100%; aspect-ratio: 7 / 4; object-fit: cover; object-position: left top; border-radius: 12px; border: 1px solid #C6D0E4"><h3 style="margin: 28px 0 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em">Keep the console in view</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">The assistant opens beside the dashboard, so live figures stay next to the answer. People can also pop it out, shrink it or minimize it.</p></div>
-<div><img src="990087208e8a11123ab31d680381d493.png" alt="Start screen that says: I have limitations and won't always get it right, but your feedback will help me improve" style="display: block; box-sizing: border-box; width: 100%; aspect-ratio: 7 / 4; object-fit: cover; border-radius: 12px; border: 1px solid #C6D0E4"><h3 style="margin: 28px 0 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em">Admit what it gets wrong</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">The first screen says the assistant has limits. Answers carry thumbs up and thumbs down, so people can tell the team when one misses.</p></div>
+<div><img src="assets/8b3e2beed3503b5bb38a522a755481cf.png" alt="The assistant panel beside the live Threat Intelligence figures on the dashboard" style="display: block; box-sizing: border-box; width: 100%; aspect-ratio: 7 / 4; object-fit: cover; object-position: left top; border-radius: 12px; border: 1px solid #C6D0E4"><h3 style="margin: 28px 0 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em">Keep the console in view</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">The assistant opens beside the dashboard, so live figures stay next to the answer. People can also pop it out, shrink it or minimize it.</p></div>
+<div><img src="assets/990087208e8a11123ab31d680381d493.png" alt="Start screen that says: I have limitations and won't always get it right, but your feedback will help me improve" style="display: block; box-sizing: border-box; width: 100%; aspect-ratio: 7 / 4; object-fit: cover; border-radius: 12px; border: 1px solid #C6D0E4"><h3 style="margin: 28px 0 0; font-family: 'Schibsted Grotesk', Inter, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em">Admit what it gets wrong</h3><p style="margin: 14px 0 0; color: #3B4668; text-wrap: pretty">The first screen says the assistant has limits. Answers carry thumbs up and thumbs down, so people can tell the team when one misses.</p></div>
 </div>
 
 <div style="margin-top: 88px; box-sizing: border-box; background: #F4F7FC; border: 1px solid #C6D0E4; border-radius: 14px; padding: clamp(24px, 3vw, 40px)">
